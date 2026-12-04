@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Autores')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main>
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <div class="topo">
+        <h1>Autores</h1>
+        <a class="btn" th:href="@{/autores/novo}">+ Novo autor</a>
+    </div>
+    <table>
+        <thead><tr><th>Nome</th><th>Nacionalidade</th><th>Ações</th></tr></thead>
+        <tbody>
+        <tr th:each="autor : ${autores}">
+            <td th:text="${autor.nome}">Nome</td>
+            <td th:text="${autor.nacionalidade}">Nacionalidade</td>
+            <td class="acoes">
+                <a class="btn pequeno" th:href="@{/autores/editar/{id}(id=${autor.id})}">Editar</a>
+                <form th:action="@{/autores/excluir/{id}(id=${autor.id})}" method="post"
+                      onsubmit="return confirm('Tem certeza que deseja excluir este autor?');">
+                    <button class="btn pequeno perigo" type="submit">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(autores)}"><td colspan="3" class="vazio">Nenhum autor cadastrado.</td></tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

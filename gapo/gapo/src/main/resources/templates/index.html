@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Início')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main>
+    <h1>Sistema de Biblioteca</h1>
+    <p class="sub">Bem-vindo! Escolha um módulo para começar.</p>
+
+    <div class="cards">
+        <a class="card" th:href="@{/livros}"><strong th:text="${totalLivros}">0</strong><span>Livros</span></a>
+        <a class="card" th:href="@{/autores}"><strong th:text="${totalAutores}">0</strong><span>Autores</span></a>
+        <a class="card" th:href="@{/categorias}"><strong th:text="${totalCategorias}">0</strong><span>Categorias</span></a>
+        <a class="card" th:href="@{/usuarios}"><strong th:text="${totalUsuarios}">0</strong><span>Usuários</span></a>
+        <a class="card" th:href="@{/emprestimos}"><strong th:text="${emprestimosAtivos}">0</strong><span>Empréstimos ativos</span></a>
+    </div>
+</main>
+</body>
+</html>

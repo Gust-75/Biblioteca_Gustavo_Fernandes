@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Categorias')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main>
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <div class="topo">
+        <h1>Categorias</h1>
+        <a class="btn" th:href="@{/categorias/novo}">+ Nova categoria</a>
+    </div>
+    <table>
+        <thead><tr><th>Nome</th><th>Ações</th></tr></thead>
+        <tbody>
+        <tr th:each="categoria : ${categorias}">
+            <td th:text="${categoria.nome}">Nome</td>
+            <td class="acoes">
+                <a class="btn pequeno" th:href="@{/categorias/editar/{id}(id=${categoria.id})}">Editar</a>
+                <form th:action="@{/categorias/excluir/{id}(id=${categoria.id})}" method="post"
+                      onsubmit="return confirm('Tem certeza que deseja excluir esta categoria?');">
+                    <button class="btn pequeno perigo" type="submit">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(categorias)}"><td colspan="2" class="vazio">Nenhuma categoria cadastrada.</td></tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Livros')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main>
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <div class="topo">
+        <h1>Livros</h1>
+        <a class="btn" th:href="@{/livros/novo}">+ Novo livro</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr><th>Título</th><th>Autor</th><th>Categoria</th><th>ISBN</th><th>Status</th><th>Ações</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="livro : ${livros}">
+            <td th:text="${livro.titulo}">Título</td>
+            <td th:text="${livro.autor != null} ? ${livro.autor.nome} : '-'">Autor</td>
+            <td th:text="${livro.categoria != null} ? ${livro.categoria.nome} : '-'">Categoria</td>
+            <td th:text="${livro.isbn}">ISBN</td>
+            <td>
+                <span class="tag ok" th:if="${livro.disponivel}">Disponível</span>
+                <span class="tag off" th:unless="${livro.disponivel}">Emprestado</span>
+            </td>
+            <td class="acoes">
+                <a class="btn pequeno" th:href="@{/livros/editar/{id}(id=${livro.id})}">Editar</a>
+                <form th:action="@{/livros/excluir/{id}(id=${livro.id})}" method="post"
+                      onsubmit="return confirm('Tem certeza que deseja excluir este livro?');">
+                    <button class="btn pequeno perigo" type="submit">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(livros)}"><td colspan="6" class="vazio">Nenhum livro cadastrado.</td></tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

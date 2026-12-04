@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Empréstimos')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main>
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <div class="topo">
+        <h1>Empréstimos</h1>
+        <a class="btn" th:href="@{/emprestimos/novo}">+ Novo empréstimo</a>
+    </div>
+    <table>
+        <thead><tr><th>Livro</th><th>Usuário</th><th>Retirada</th><th>Devolução</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody>
+        <tr th:each="e : ${emprestimos}">
+            <td th:text="${e.livro.titulo}">Livro</td>
+            <td th:text="${e.usuario.nome}">Usuário</td>
+            <td th:text="${#temporals.format(e.dataEmprestimo, 'dd/MM/yyyy')}">01/01/2025</td>
+            <td th:text="${e.dataDevolucao != null} ? ${#temporals.format(e.dataDevolucao, 'dd/MM/yyyy')} : '-'">-</td>
+            <td>
+                <span class="tag ok" th:if="${e.devolvido}">Devolvido</span>
+                <span class="tag off" th:unless="${e.devolvido}">Em aberto</span>
+            </td>
+            <td class="acoes">
+                <form th:unless="${e.devolvido}" th:action="@{/emprestimos/devolver/{id}(id=${e.id})}" method="post">
+                    <button class="btn pequeno" type="submit">Devolver</button>
+                </form>
+                <form th:action="@{/emprestimos/excluir/{id}(id=${e.id})}" method="post"
+                      onsubmit="return confirm('Tem certeza que deseja excluir este registro?');">
+                    <button class="btn pequeno perigo" type="submit">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(emprestimos)}"><td colspan="6" class="vazio">Nenhum empréstimo registrado.</td></tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
